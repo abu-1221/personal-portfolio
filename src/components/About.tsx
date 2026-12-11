@@ -141,7 +141,7 @@ export default function About() {
             <StatCard number="24" label="Projects built" color="blue" />
             <StatCard number="12" label="Live on the web" color="purple" />
             <StatCard number="6" label="Apps with Android APK" color="cyan" />
-            <StatCard number="4" label="Languages typed: Tamil, English, Hindi, Urdu" color="pink" />
+            <StatCard number="4" label="Languages I can type" color="pink" />
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-6">
             <StatCard number="75.56%" label="B.Sc. CS (up to IV Sem)" color="blue" />
