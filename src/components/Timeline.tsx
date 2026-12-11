@@ -1,14 +1,42 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { useRef } from "react";
 
 const TIMELINE_DATA = [
   {
-    year: "June 2023 - April 2026",
-    title: "B.Sc. Computer Science (Pursuing)",
+    year: "Now",
+    title: "Founder, I-TECH",
+    org: "Software studio · Tiruchirappalli",
+    description: "Custom software for institutes and businesses: ERP, CRM, POS, LMS, attendance and billing systems, plus websites and Android apps.",
+    type: "work",
+  },
+  {
+    year: "2026 - 2028",
+    title: "M.Sc. Computer Science (Pursuing)",
     org: "Jamal Mohamed College, Tiruchirappalli",
-    description: "Currently pursuing Bachelor of Science in Computer Science with 75.56% secured up to IV Semester. Gaining expertise in programming, web technologies, and software development.",
+    description: "Postgraduate study in Computer Science at JMC, continuing straight after my B.Sc. in the same college.",
+    type: "education",
+  },
+  {
+    year: "Builder",
+    title: "SACDC Institute and JMC apps",
+    org: "Production systems",
+    description: "Institute and college systems in daily use on web and Android: SACDC Institute, JMC EDU, JMC Test (ten versions) and JMC Campus 3D.",
+    type: "work",
+  },
+  {
+    year: "Teacher",
+    title: "Prompt Engineering Basics",
+    org: "Session for about 20 students",
+    description: "Planned a 30-day workbook and led a prompt-engineering basics session for about 20 students, my first time teaching.",
+    type: "work",
+  },
+  {
+    year: "June 2023 - April 2026",
+    title: "B.Sc. Computer Science (Completed)",
+    org: "Jamal Mohamed College, Tiruchirappalli",
+    description: "Completed Bachelor of Science in Computer Science with 75.56% secured up to IV Semester. Focus on programming, web technologies, image processing and data mining.",
     type: "education",
   },
   {
@@ -61,11 +89,10 @@ export default function Timeline() {
            className="text-center mb-20"
         >
           <h2 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
-             Educational <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-purple-400">Journey</span>
+             My <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-purple-400">Journey</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
-            From academic excellence to professional certifications. 
-            Here is a glimpse into my educational evolution.
+            Learning, building and teaching, from school marks to software in daily production use.
           </p>
         </motion.div>
 
@@ -116,7 +143,7 @@ function TimelineItem({ item, index }: { item: any; index: number }) {
               {item.title}
             </h3>
           </div>
-          
+
           <p className="text-sm text-purple-300 mb-4 font-medium uppercase tracking-wider">
             {item.org}
           </p>

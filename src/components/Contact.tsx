@@ -64,8 +64,8 @@ export default function Contact() {
               </span>
             </h2>
             <p className="text-gray-400 text-lg mb-10 max-w-md leading-relaxed">
-              I'm currently available for freelance projects and open to opportunities.
-              If you have a project that needs some creative touch, I'd love to hear about it.
+              I'm open to work and building custom software through I-TECH: websites, institute
+              software and Android apps. If you have something to build, write to me.
             </p>
 
             <div className="flex flex-col gap-6 mb-12">
@@ -91,19 +91,22 @@ export default function Contact() {
               </div>
               
               <div className="flex items-center gap-4 mt-4">
-                 <SocialLink href="https://github.com/" icon={<GithubIcon />} label="GitHub" />
-                 <SocialLink href="https://linkedin.com/in/" icon={<LinkedinIcon />} label="LinkedIn" />
-                 <SocialLink href="https://twitter.com/" icon={<TwitterIcon />} label="Twitter" />
+                 <SocialLink href="https://github.com/abu-1221" icon={<GithubIcon />} label="GitHub" />
+                 <SocialLink href="https://www.linkedin.com/in/m-abu-backer-siddique-1221-/" icon={<LinkedinIcon />} label="LinkedIn" />
+                 <SocialLink href="https://auvori-studio.pages.dev/" icon={<GlobeIcon />} label="I-TECH" />
+              </div>
+              <div className="flex flex-wrap gap-3 mt-6 text-sm font-mono">
+                <a href="https://github.com/abu-1221" target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors">github.com/abu-1221</a>
+                <a href="https://www.linkedin.com/in/m-abu-backer-siddique-1221-/" target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors">LinkedIn profile</a>
               </div>
             </div>
 
-            <a 
-              href="/resume.pdf" 
-              download 
+            <a
+              href="mailto:siddique2k6@gmail.com?subject=Hello%20Abu"
               className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black rounded-full font-bold hover:bg-gray-200 transition-colors transform hover:-translate-y-1"
             >
-              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-              Download Resume
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              Email me
             </a>
           </motion.div>
 
@@ -242,6 +245,6 @@ const GithubIcon = () => (
 const LinkedinIcon = () => (
    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
 );
-const TwitterIcon = () => (
-  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+const GlobeIcon = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>
 );

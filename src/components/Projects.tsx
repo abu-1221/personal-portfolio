@@ -4,22 +4,232 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
 // Project Data with Media & Layout Configuration
-const projects = [
+type Project = {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  longDescription: string;
+  techStack: string[];
+  status: "Live" | "Private" | "Academic";
+  link?: string;
+  color: string;
+  hoverColor: string;
+  span: string;
+  mediaUrl?: string;
+  demoUrl?: string;
+};
+
+const GRADIENTS = [
+  { color: "from-blue-600/20 to-cyan-500/20", hoverColor: "group-hover:from-blue-600/40 group-hover:to-cyan-500/40" },
+  { color: "from-purple-600/20 to-pink-500/20", hoverColor: "group-hover:from-purple-600/40 group-hover:to-pink-500/40" },
+  { color: "from-green-600/20 to-teal-500/20", hoverColor: "group-hover:from-green-600/40 group-hover:to-teal-500/40" },
+  { color: "from-orange-500/20 to-red-500/20", hoverColor: "group-hover:from-orange-500/40 group-hover:to-red-500/40" },
+  { color: "from-indigo-600/20 to-purple-500/20", hoverColor: "group-hover:from-indigo-600/40 group-hover:to-purple-500/40" },
+  { color: "from-pink-600/20 to-rose-500/20", hoverColor: "group-hover:from-pink-600/40 group-hover:to-rose-500/40" },
+];
+
+const BASE = "/personal-portfolio/img/";
+
+const RAW_PROJECTS: Omit<Project, "color" | "hoverColor" | "span">[] = [
+  {
+    id: "sacdc-institute",
+    title: "SACDC Institute",
+    category: "Institute ERP • Live",
+    description: "An institute management system in daily production use: admissions, batches, fee slots with due-date countdowns, live attendance, Excel exports, reports and an offline Android app.",
+    longDescription: "My biggest build and the one I am proudest of: a full institute management system that runs SACDC Institute every day. Admissions and batches, fee slots with due-date countdowns, live attendance, Excel exports, Power BI-style reports and an Android app that keeps working offline. From this project I started I-TECH, my software studio.",
+    techStack: ["Next.js", "Prisma", "Neon Postgres", "Android APK", "Offline mode"],
+    status: "Live",
+    link: "https://sacdc-academy.vercel.app/",
+    mediaUrl: BASE + "sacdc.jpg",
+    demoUrl: BASE + "sacdc.jpg",
+  },
+  {
+    id: "jmc-edu",
+    title: "JMC EDU",
+    category: "College ERP • Live",
+    description: "College attendance and marks ERP with its own UI, on web and Android.",
+    longDescription: "An attendance and marks ERP built for Jamal Mohamed College with its own UI: role-based logins for staff, students and parents, attendance, marks entry and reports, shipped on web and as an Android APK.",
+    techStack: ["Web", "APK", "ERP", "Postgres"],
+    status: "Live",
+    link: "https://edutrack-two-mauve.vercel.app",
+    mediaUrl: BASE + "jmcedu.jpg",
+    demoUrl: BASE + "jmcedu.jpg",
+  },
+  {
+    id: "jmc-test",
+    title: "JMC Test / PlacementIQ",
+    category: "Assessment portal • Live",
+    description: "Placement assessment portal built in ten iterations for the college placement cell.",
+    longDescription: "A placement assessment portal for the college placement cell: MCQ tests, server-side scoring, analytics and certificates. I built it in ten full iterations, each one a rebuild that added what the previous version taught me.",
+    techStack: ["Tests", "Analytics", "Certificates", "Vercel"],
+    status: "Live",
+    link: "https://jmc-v8.vercel.app/",
+    mediaUrl: BASE + "jmctest.jpg",
+    demoUrl: BASE + "jmctest.jpg",
+  },
+  {
+    id: "jmc-campus-3d",
+    title: "JMC Campus 3D",
+    category: "3D • Live",
+    description: "A realistic, walkable 3D map of the college campus with cinema mode, tours and day or night.",
+    longDescription: "A Street-View-style interactive 3D map of the college campus. You can walk the grounds, follow guided tours, switch between day and night, and watch a cinema mode that flies through the campus. Ships as a website and an Android APK.",
+    techStack: ["Three.js", "Web", "APK", "3D"],
+    status: "Live",
+    link: "https://jmc-campus-3d.vercel.app/",
+    mediaUrl: BASE + "campus.jpg",
+    demoUrl: BASE + "campus.jpg",
+  },
+  {
+    id: "bdu-school",
+    title: "BDU School of Management",
+    category: "EDU portal • Live",
+    description: "EDU portal for a university management school: attendance, modules, role-based logins.",
+    longDescription: "An EDU portal for a university management school: attendance, modules, staff and student logins with role-based access, and an Android APK alongside the web app.",
+    techStack: ["Web", "APK", "Role-based access"],
+    status: "Live",
+    link: "https://bdu-school.vercel.app",
+  },
+  {
+    id: "apv",
+    title: "APV",
+    category: "Service app • Live",
+    description: "Writing-service app: students send requests, pay by UPI, track orders; one admin console.",
+    longDescription: "A writing-service app: students send requests, pay by UPI and track their orders, while the owner manages everything from one admin console.",
+    techStack: ["Next.js", "Neon", "Cloudinary", "UPI"],
+    status: "Live",
+    link: "https://pv-gray-phi.vercel.app",
+  },
+  {
+    id: "flower-erp",
+    title: "Flower ERP",
+    category: "Business ERP • Live",
+    description: "Flower-shop ERP: products, customers, employees, billing and branches.",
+    longDescription: "An ERP for a flower business: products, customers, employees, billing and branch handling, with a Node and Postgres backend deployed on Vercel.",
+    techStack: ["Node", "Postgres", "Vercel"],
+    status: "Live",
+    link: "https://frontend-blue-one-61.vercel.app",
+  },
+  {
+    id: "dayleft",
+    title: "DayLeft",
+    category: "Budget app • Live",
+    description: "Daily budget app: monthly income minus bills, divided by 30, shows what is left today. Offline PWA + APK.",
+    longDescription: "A daily budget app: take the monthly income, subtract the bills, divide what is left by 30, and you see what you can spend today. Works offline as a PWA and as an Android APK on GitHub Pages.",
+    techStack: ["PWA", "GitHub Pages", "APK"],
+    status: "Live",
+    link: "https://abu-1221.github.io/dayleft/",
+  },
+  {
+    id: "karpom-tamil",
+    title: "Karpom Tamil",
+    category: "Learning PWA • Live",
+    description: "Swipe cards for learning Tamil for TNPSC, installable and offline.",
+    longDescription: "Reels-style swipe cards for learning Tamil, built for TNPSC aspirants. Installable, works offline, and quick to pick up between study sessions.",
+    techStack: ["PWA", "Tamil", "Vercel"],
+    status: "Live",
+    link: "https://karpom-tamil.vercel.app",
+    mediaUrl: BASE + "karpom.jpg",
+    demoUrl: BASE + "karpom.jpg",
+  },
+  {
+    id: "free-video-studio",
+    title: "Free Video Studio",
+    category: "Media tool • Live",
+    description: "Trim, join, caption and voice over videos on the phone, with a free Colab flow for AI captions.",
+    longDescription: "A CapCut-style web app for the phone: trim, join, add captions and record a voice over, with a free Colab flow that does the AI captions without paying for an API.",
+    techStack: ["Web", "Colab", "APK", "Free"],
+    status: "Live",
+    link: "https://ai-video-editor-hazel.vercel.app",
+    mediaUrl: BASE + "video.jpg",
+    demoUrl: BASE + "video.jpg",
+  },
+  {
+    id: "kaipor",
+    title: "KAIPOR International",
+    category: "Client work • Live",
+    description: "A cinematic site for a martial arts federation, delivered for a client.",
+    longDescription: "A cinematic website for a martial arts federation, built for a client and delivered on Cloudflare Pages: scroll animation, galleries and event pages.",
+    techStack: ["Client work", "Cloudflare Pages", "Design"],
+    status: "Live",
+    link: "https://kaipor-international.pages.dev",
+    mediaUrl: BASE + "kaipor.jpg",
+    demoUrl: BASE + "kaipor.jpg",
+  },
+  {
+    id: "i-tech",
+    title: "I-TECH",
+    category: "Studio site • Live",
+    description: "The site for my software studio, listing ten software types and the services behind them.",
+    longDescription: "The site for I-TECH, my software studio: ten software types (ERP, CRM, POS, LMS and more) and the services behind them, for institutes and businesses.",
+    techStack: ["Cloudflare Pages", "Design"],
+    status: "Live",
+    link: "https://auvori-studio.pages.dev/",
+    mediaUrl: BASE + "itech.jpg",
+    demoUrl: BASE + "itech.jpg",
+  },
+  {
+    id: "nexedu",
+    title: "NexEdu",
+    category: "Learning platform",
+    description: "Online course and test platform with courses, tests, uploads and an owner console.",
+    longDescription: "An online course and test platform: courses with lessons and uploads, tests, learner progress and an owner console to run it all.",
+    techStack: ["Full-stack", "LMS"],
+    status: "Private",
+  },
+  {
+    id: "bloodlink",
+    title: "BloodLink",
+    category: "Blood donor finder",
+    description: "Blood donor finder: search by group and city, donor match, requests, admin and dashboard. Five themes.",
+    longDescription: "A blood donor finder: search donors by blood group and city, match a request to donors, track requests, plus an admin area and dashboard. Five themes to choose from.",
+    techStack: ["Flask", "MySQL", "Dashboard"],
+    status: "Private",
+  },
+  {
+    id: "school-management-system",
+    title: "School Management System",
+    category: "School ERP",
+    description: "Laravel school portal: report cards, hostels, fees, timetables, six roles.",
+    longDescription: "A Laravel school portal covering report cards, hostels, fees and timetables, with six different roles from student to administrator.",
+    techStack: ["Laravel", "MySQL", "Six roles"],
+    status: "Private",
+  },
+  {
+    id: "kulfi-business-app",
+    title: "Kulfi Business App",
+    category: "Business app",
+    description: "Kulfi business web app with sales, inventory and reports, fully redesigned UI, 31 tests passing.",
+    longDescription: "A kulfi business web app with sales, inventory and reports. I rebuilt the whole interface and put it under tests, with 31 tests passing.",
+    techStack: ["Django", "Tests", "Inventory"],
+    status: "Private",
+  },
+  {
+    id: "image-preprocessing-lab",
+    title: "Image Preprocessing Lab",
+    category: "Image processing",
+    description: "Client-side app applying 13 image techniques from my college paper, with metrics and report export.",
+    longDescription: "A client-side app that applies 13 image preprocessing techniques from my college paper, shows the metrics for each result and exports a report.",
+    techStack: ["TypeScript", "Image processing"],
+    status: "Private",
+  },
+  {
+    id: "expense-tracker",
+    title: "Expense Tracker",
+    category: "Android app",
+    description: "Android expense app for my family: UPI/cash split, receipt OCR, reminders, sheet sync.",
+    longDescription: "An Android expense app built for my family: it splits UPI and cash spending, reads receipts with OCR, reminds about recurring bills and syncs to a sheet.",
+    techStack: ["Kotlin", "Compose", "Room"],
+    status: "Private",
+  },
   {
     id: "iot-project",
     title: "IoT Smart Automation",
     category: "IoT • Hardware",
     description: "ESP32-based smart automation system with radiation sensors.",
     longDescription: "Developed an ESP32-based system using radiation sensors to automate lighting and fan control based on human presence. This IoT project demonstrates practical application of embedded systems and sensor integration for smart home automation.",
-    techStack: ["ESP32", "Sensors", "IoT", "Automation", "Arduino"],
-    repo: "#",
-    demo: "#",
-    color: "from-blue-600/20 to-cyan-500/20",
-    hoverColor: "group-hover:from-blue-600/40 group-hover:to-cyan-500/40",
-    span: "md:col-span-2 md:row-span-2",
-    mediaType: "image",
-    mediaUrl: "https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    demoUrl: "https://images.pexels.com/photos/3912981/pexels-photo-3912981.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    techStack: ["ESP32", "Sensors", "IoT", "Arduino"],
+    status: "Academic",
   },
   {
     id: "dtp-design",
@@ -27,15 +237,8 @@ const projects = [
     category: "Desktop Publishing",
     description: "Professional book covers and certificates using CorelDraw.",
     longDescription: "Designed professional book front pages and certificates using CorelDraw with expertise in both Tamil and English fonts. Demonstrated skills in typography, layout design, and print-ready output preparation.",
-    techStack: ["CorelDraw", "Typography", "Tamil Fonts", "English Fonts", "Print Design"],
-    repo: "#",
-    demo: "#",
-    color: "from-purple-600/20 to-pink-500/20",
-    hoverColor: "group-hover:from-purple-600/40 group-hover:to-pink-500/40",
-    span: "md:col-span-1 md:row-span-2",
-    mediaType: "image",
-    mediaUrl: "https://images.pexels.com/photos/1762851/pexels-photo-1762851.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    demoUrl: "https://images.pexels.com/photos/4348404/pexels-photo-4348404.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    techStack: ["CorelDraw", "Typography", "Tamil Fonts", "Print Design"],
+    status: "Academic",
   },
   {
     id: "tally-project",
@@ -43,15 +246,8 @@ const projects = [
     category: "Accounting Software",
     description: "Stock and inventory management using Tally Prime.",
     longDescription: "Implemented comprehensive stock and inventory management solutions using Tally Prime. Managed inventory tracking, stock valuation, and automated reporting for efficient business operations.",
-    techStack: ["Tally Prime", "Tally ERP 9", "Inventory Management", "Stock Valuation"],
-    repo: "#",
-    demo: "#",
-    color: "from-green-600/20 to-teal-500/20",
-    hoverColor: "group-hover:from-green-600/40 group-hover:to-teal-500/40",
-    span: "md:col-span-1 md:row-span-1",
-    mediaType: "image",
-    mediaUrl: "https://images.pexels.com/photos/669619/pexels-photo-669619.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    demoUrl: "https://images.pexels.com/photos/6863183/pexels-photo-6863183.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    techStack: ["Tally Prime", "Tally ERP 9", "Inventory"],
+    status: "Academic",
   },
   {
     id: "ms-word-project",
@@ -59,15 +255,8 @@ const projects = [
     category: "MS Office",
     description: "Professional advertisement design with alignment and formatting.",
     longDescription: "Created professional advertisement designs using MS Word with focus on precise alignment and formatting techniques. Demonstrated expertise in document layout, typography, and visual hierarchy.",
-    techStack: ["MS Word", "Typography", "Layout Design", "Formatting"],
-    repo: "#",
-    demo: "#",
-    color: "from-orange-500/20 to-red-500/20",
-    hoverColor: "group-hover:from-orange-500/40 group-hover:to-red-500/40",
-    span: "md:col-span-1 md:row-span-1",
-    mediaType: "image",
-    mediaUrl: "https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    demoUrl: "https://images.pexels.com/photos/5816298/pexels-photo-5816298.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    techStack: ["MS Word", "Typography", "Layout"],
+    status: "Academic",
   },
   {
     id: "ppt-project",
@@ -75,15 +264,8 @@ const projects = [
     category: "Presentation Design",
     description: "Engaging PowerPoint presentation on road safety.",
     longDescription: "Developed an informative and visually engaging Road Safety Awareness Presentation using MS PowerPoint. Applied design principles to create impactful slides with animations and transitions.",
-    techStack: ["MS PowerPoint", "Animation", "Visual Design", "Presentation"],
-    repo: "#",
-    demo: "#",
-    color: "from-indigo-600/20 to-purple-500/20",
-    hoverColor: "group-hover:from-indigo-600/40 group-hover:to-purple-500/40",
-    span: "md:col-span-1 md:row-span-1",
-    mediaType: "image",
-    mediaUrl: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    demoUrl: "https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    techStack: ["MS PowerPoint", "Animation", "Visual Design"],
+    status: "Academic",
   },
   {
     id: "uiux-internship",
@@ -91,19 +273,23 @@ const projects = [
     category: "UI & UX Design",
     description: "Internship project focused on modern UI/UX design.",
     longDescription: "Completed an internship in AI Powered Tech Development with focus on UI & UX Design. Learned modern design principles, user research methodologies, and prototyping techniques for creating intuitive digital interfaces.",
-    techStack: ["UI Design", "UX Research", "Prototyping", "Figma", "Adobe XD"],
-    repo: "#",
-    demo: "#",
-    color: "from-pink-600/20 to-rose-500/20",
-    hoverColor: "group-hover:from-pink-600/40 group-hover:to-rose-500/40",
-    span: "md:col-span-1 md:row-span-1",
-    mediaType: "image",
-    mediaUrl: "https://images.pexels.com/photos/196644/pexels-photo-196644.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    demoUrl: "https://images.pexels.com/photos/326503/pexels-photo-326503.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    techStack: ["UI Design", "UX Research", "Prototyping"],
+    status: "Academic",
   },
 ];
 
-const INITIAL_VISIBLE_COUNT = 5;
+const projects: Project[] = RAW_PROJECTS.map((p, i) => ({
+  ...p,
+  ...GRADIENTS[i % GRADIENTS.length],
+  span:
+    i === 0
+      ? "md:col-span-2 md:row-span-2"
+      : i === 1
+      ? "md:col-span-1 md:row-span-2"
+      : "md:col-span-1 md:row-span-1",
+}));
+
+const INITIAL_VISIBLE_COUNT = 6;
 
 export default function Projects() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -132,18 +318,24 @@ export default function Projects() {
             Projects <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-purple-400">Handled</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl leading-relaxed">
-             A curated selection of projects demonstrating diverse skills in IoT, 
-             design, accounting software, and presentation development.
+             {projects.length} projects, from institute ERPs running in production to Android apps,
+             3D campus maps and client websites. Tap any card for the details; private builds are not
+             public, ask me for a demo.
           </p>
+          <div className="flex flex-wrap gap-4 mt-6 text-sm font-mono">
+            <span className="px-3 py-1 rounded-full bg-green-500/10 border border-green-500/30 text-green-300">Live: 12</span>
+            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">Private: 6</span>
+            <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300">Academic & design: 6</span>
+          </div>
         </motion.div>
 
         {/* Bento Grid Layout */}
-        <motion.div 
-            layout 
+        <motion.div
+            layout
             className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(280px,auto)]"
         >
             <AnimatePresence mode="popLayout">
-                {visibleProjects.map((project, index) => (
+                {visibleProjects.map((project) => (
                     <motion.div
                         key={project.id}
                         layoutId={project.id}
@@ -156,32 +348,38 @@ export default function Projects() {
                         className={`group relative rounded-3xl overflow-hidden cursor-pointer border border-white/10 bg-white/5 backdrop-blur-md ${project.span}`}
                         whileHover={{ scale: 1.015 }}
                     >
-                        {/* Media Background - Always 'mediaUrl' for Grid */}
-                        <img 
-                            src={project.mediaUrl}
-                            alt={project.title}
-                            className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-all duration-700 group-hover:scale-110"
-                        />
+                        {/* Media Background */}
+                        {project.mediaUrl ? (
+                            <img
+                                src={project.mediaUrl}
+                                alt={project.title}
+                                loading="lazy"
+                                className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-all duration-700 group-hover:scale-110"
+                            />
+                        ) : (
+                            <div className={`absolute inset-0 bg-linear-to-br ${project.color}`} />
+                        )}
 
                         {/* Gradient Overlay */}
                         <div className={`absolute inset-0 bg-linear-to-br ${project.color} ${project.hoverColor} transition-all duration-500 opacity-60 group-hover:opacity-80 mix-blend-overlay`} />
-                        
+
                         {/* Darkener */}
                         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500" />
 
-                        {/* Noise */}
-                        <div className="absolute inset-0 opacity-[0.05] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
-
                         <div className="absolute inset-0 p-8 flex flex-col justify-between z-10">
-                            <div className="flex justify-between items-start">
+                            <div className="flex justify-between items-start gap-2">
                                  <span className="inline-block px-3 py-1 rounded-full bg-black/40 border border-white/10 text-xs font-mono text-blue-300 backdrop-blur-md">
                                     {project.category}
                                  </span>
-                                 <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white transform -rotate-45 group-hover:rotate-0 transition-transform duration-300">
-                                        <path d="M5 12h14M12 5l7 7-7 7" />
-                                    </svg>
-                                 </div>
+                                 <span
+                                   className={`inline-block px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider backdrop-blur-md border ${
+                                     project.status === "Live"
+                                       ? "bg-green-500/15 border-green-500/30 text-green-300"
+                                       : "bg-black/40 border-white/10 text-gray-300"
+                                   }`}
+                                 >
+                                   {project.status}
+                                 </span>
                             </div>
 
                             <div>
@@ -189,7 +387,7 @@ export default function Projects() {
                                 <p className="text-gray-200 text-sm line-clamp-3 leading-relaxed opacity-90 group-hover:opacity-100 transition-opacity drop-shadow-md">
                                     {project.description}
                                 </p>
-                                
+
                                 <div className="flex flex-wrap gap-2 mt-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
                                     {project.techStack.slice(0, 3).map(t => (
                                         <span key={t} className="text-[10px] uppercase tracking-wider text-white/80 bg-black/40 px-2 py-1 rounded backdrop-blur-sm border border-white/5">
@@ -213,7 +411,7 @@ export default function Projects() {
                     onClick={() => setVisibleCount(prev => prev + 6)}
                     className="px-8 py-3 rounded-full bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors backdrop-blur-md flex items-center gap-2 group"
                 >
-                    View More Projects
+                    View More Projects ({projects.length - visibleCount} more)
                     <svg className="w-4 h-4 group-hover:translate-y-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
@@ -243,9 +441,9 @@ export default function Projects() {
         <AnimatePresence>
             {selectedId && selectedProject && (
                 <>
-                    <motion.div 
-                        initial={{ opacity: 0 }} 
-                        animate={{ opacity: 1 }} 
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={() => setSelectedId(null)}
                         className="fixed inset-0 bg-black/80 backdrop-blur-xl z-60"
@@ -255,9 +453,10 @@ export default function Projects() {
                            layoutId={selectedId}
                            className="bg-[#121212] w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-4xl border border-white/10 shadow-2xl relative scrollbar-hide"
                         >
-                           <button 
+                           <button
                                 onClick={() => setSelectedId(null)}
                                 className="absolute top-6 right-6 z-20 p-2 bg-black/50 hover:bg-black/80 rounded-full text-white/70 hover:text-white transition-colors border border-white/10"
+                                aria-label="Close"
                             >
                                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -265,17 +464,21 @@ export default function Projects() {
                            </button>
 
                            <div className="flex flex-col md:flex-row h-full">
-                                { /* Visual Side - Prioritize 'demoUrl', fallback to 'mediaUrl' */ }
+                                {/* Visual Side */}
                                 <div className={`w-full md:w-2/5 min-h-[300px] relative overflow-hidden flex flex-col justify-end p-8`}>
-                                    <img 
-                                        src={selectedProject.demoUrl || selectedProject.mediaUrl}
-                                        alt={selectedProject.title}
-                                        className="absolute inset-0 w-full h-full object-cover opacity-80" 
-                                    />
+                                    {selectedProject.demoUrl || selectedProject.mediaUrl ? (
+                                        <img
+                                            src={selectedProject.demoUrl || selectedProject.mediaUrl}
+                                            alt={selectedProject.title}
+                                            className="absolute inset-0 w-full h-full object-cover opacity-80"
+                                        />
+                                    ) : (
+                                        <div className={`absolute inset-0 bg-linear-to-br ${selectedProject.color}`} />
+                                    )}
                                    <div className={`absolute inset-0 bg-linear-to-b ${selectedProject.color} mix-blend-overlay opacity-80`} />
                                    <div className="absolute inset-0 bg-black/20" />
-                                   
-                                   <motion.span 
+
+                                   <motion.span
                                      initial={{ opacity: 0, y: 10 }}
                                      animate={{ opacity: 1, y: 0 }}
                                      transition={{ delay: 0.2 }}
@@ -283,7 +486,7 @@ export default function Projects() {
                                    >
                                      {selectedProject.category}
                                    </motion.span>
-                                   <motion.h3 
+                                   <motion.h3
                                      initial={{ opacity: 0, y: 10 }}
                                      animate={{ opacity: 1, y: 0 }}
                                      transition={{ delay: 0.3 }}
@@ -309,8 +512,8 @@ export default function Projects() {
                                             <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">Technologies & Tools</h4>
                                             <div className="flex flex-wrap gap-2">
                                                 {selectedProject.techStack.map((tech, i) => (
-                                                    <motion.span 
-                                                        key={tech} 
+                                                    <motion.span
+                                                        key={tech}
                                                         initial={{ opacity: 0, scale: 0.9 }}
                                                         animate={{ opacity: 1, scale: 1 }}
                                                         transition={{ delay: 0.5 + (i * 0.05) }}
@@ -321,6 +524,26 @@ export default function Projects() {
                                                 ))}
                                             </div>
                                         </div>
+
+                                        {selectedProject.link ? (
+                                          <a
+                                            href={selectedProject.link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full font-bold hover:bg-gray-200 transition-colors"
+                                          >
+                                            Open live site
+                                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                                              <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
+                                          </a>
+                                        ) : (
+                                          <p className="text-sm text-gray-500">
+                                            {selectedProject.status === "Private"
+                                              ? "Private build. Ask me for a demo."
+                                              : "Academic and design work, shown on request."}
+                                          </p>
+                                        )}
                                     </motion.div>
                                 </div>
                            </div>
