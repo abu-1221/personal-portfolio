@@ -9,35 +9,19 @@ export default function Contact() {
     email: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    try {
-      const response = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formState),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to send message');
-      }
-
-      setIsSuccess(true);
-      setFormState({ name: "", email: "", message: "" });
-      setTimeout(() => setIsSuccess(false), 3000);
-    } catch (error) {
-      console.error('Error sending message:', error);
-      alert('Failed to send message. Please try again later.');
-    } finally {
-      setIsSubmitting(false);
-    }
+    const subject = encodeURIComponent(
+      formState.name ? `Portfolio enquiry from ${formState.name}` : "Portfolio enquiry"
+    );
+    const body = encodeURIComponent(
+      `${formState.message}\n\nFrom: ${formState.name}\nEmail: ${formState.email}`
+    );
+    window.location.href = `mailto:siddique2k6@gmail.com?subject=${subject}&body=${body}`;
+    setIsSuccess(true);
+    setTimeout(() => setIsSuccess(false), 6000);
   };
 
   return (
@@ -157,20 +141,14 @@ export default function Contact() {
 
               <button
                 type="submit"
-                disabled={isSubmitting}
-                className="w-full py-4 bg-linear-to-r from-blue-600 to-purple-600 rounded-xl text-white font-bold hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-4 bg-linear-to-r from-blue-600 to-purple-600 rounded-xl text-white font-bold hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
               >
-                {isSubmitting ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Sending...
-                  </>
-                ) : isSuccess ? (
-                  "Message Sent!"
-                ) : (
-                  "Send Message"
-                )}
+                {isSuccess ? "Opening your email app..." : "Send Message"}
               </button>
+              <p className="text-xs text-gray-500 leading-relaxed">
+                This opens your email app with the message filled in and ready to send to
+                siddique2k6@gmail.com. Nothing is stored on this site.
+              </p>
             </form>
           </motion.div>
         </div>
