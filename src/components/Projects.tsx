@@ -289,7 +289,7 @@ const projects: Project[] = RAW_PROJECTS.map((p, i) => ({
       : "md:col-span-1 md:row-span-1",
 }));
 
-const INITIAL_VISIBLE_COUNT = 6;
+const INITIAL_VISIBLE_COUNT = 24;
 
 export default function Projects() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
