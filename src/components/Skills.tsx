@@ -3,17 +3,59 @@
 import { motion } from "framer-motion";
 
 const skills = [
-  { 
-    category: "Operating Systems & Packages", 
-    items: ["DOS", "Windows 8", "MS Word", "MS Excel", "MS PowerPoint"] 
+  {
+    category: "Programming Languages",
+    items: ["C", "C++", "Python", "Java", "JavaScript", "TypeScript", "Kotlin"],
   },
-  { 
-    category: "Design & DTP", 
-    items: ["Photoshop", "CorelDraw", "Web Designing", "Web Development", "UI/UX Design"] 
+  {
+    category: "Build & Frameworks",
+    items: [
+      "Next.js",
+      "React",
+      "HTML",
+      "CSS",
+      "Node",
+      "Prisma",
+      "Flask",
+      "Laravel",
+      "Django",
+      "Jetpack Compose",
+      "WebView APKs",
+      "Three.js 3D",
+      "PWAs",
+    ],
   },
-  { 
-    category: "Accounting & Programming", 
-    items: ["Tally ERP 9", "Tally Prime", "C (Intermediate)", "Python (Pursuing)"] 
+  {
+    category: "Data & Deploy",
+    items: [
+      "Postgres (Neon)",
+      "MySQL",
+      "NoSQL",
+      "Room",
+      "Vercel",
+      "Cloudflare Pages",
+      "GitHub Pages",
+      "GitHub Actions",
+      "ESP32 & IoT sensors",
+    ],
+  },
+  {
+    category: "Software & Design",
+    items: [
+      "Ubuntu",
+      "Windows",
+      "DOS",
+      "MS Word",
+      "MS Excel",
+      "MS PowerPoint",
+      "CorelDraw",
+      "Photoshop",
+      "Tally Prime",
+      "Tally ERP 9",
+      "UI/UX Design",
+      "Prompt engineering & AI tools",
+      "Tamil, Hindi, Urdu and English typing",
+    ],
   },
 ];
 
@@ -37,11 +79,11 @@ export default function Skills() {
             Software <span className="text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-purple-400">Skill Set</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl leading-relaxed">
-            A versatile skill set spanning design, development, and accounting software.
+            The tools I use to ship: web, Android, 3D and design, mostly on free tiers.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {skills.map((group, idx) => (
             <motion.div
               key={idx}

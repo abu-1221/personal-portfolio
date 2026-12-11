@@ -124,13 +124,25 @@ export default function Hero() {
               </motion.h1>
 
               <motion.p
-                className="text-xl md:text-2xl text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0"
+                className="text-xl md:text-2xl text-gray-400 mb-4 max-w-lg mx-auto lg:mx-0"
                 style={{ y: subtitleY, opacity: subtitleOpacity }}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
               >
-                Designer • Developer • Innovator
+                Full-Stack Developer • Founder, I-TECH
+              </motion.p>
+
+              <motion.p
+                className="text-base md:text-lg text-gray-500 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed"
+                style={{ y: subtitleY, opacity: subtitleOpacity }}
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.6 }}
+              >
+                I am a self-taught full-stack developer from Tiruchirappalli. I build web apps,
+                Android apps and 3D experiences, and I run I-TECH, a small software studio for
+                institutes and businesses.
               </motion.p>
 
               <motion.div
@@ -240,7 +252,7 @@ export default function Hero() {
                   transition={{ duration: 0.5, delay: 1.2 }}
                   whileHover={{ scale: 1.1 }}
                 >
-                  B.Sc. CS
+                  Founder, I-TECH
                 </motion.div>
 
                 <motion.div
@@ -250,7 +262,7 @@ export default function Hero() {
                   transition={{ duration: 0.5, delay: 1.4 }}
                   whileHover={{ scale: 1.1 }}
                 >
-                  🎨 Designer
+                  Full-Stack • Android
                 </motion.div>
               </motion.div>
             </motion.div>
