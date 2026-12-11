@@ -7,7 +7,7 @@ import {
   useTransform,
   MotionValue,
 } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 // Icons (Using simple SVGs or lucid-react if available, but I'll use SVG here for zero-deps)
@@ -51,15 +51,23 @@ const DOCK_ITEMS = [
 
 export default function Dock() {
   const mouseX = useMotionValue(Infinity);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const check = () => setCompact(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   return (
     <motion.div
       onMouseMove={(e) => mouseX.set(e.pageX)}
       onMouseLeave={() => mouseX.set(Infinity)}
-      className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex h-16 items-end gap-4 rounded-2xl border border-white/10 bg-white/5 px-4 pb-3 backdrop-blur-md"
+      className="fixed bottom-4 left-1/2 z-50 flex h-14 max-w-[calc(100vw-16px)] -translate-x-1/2 items-end justify-center gap-1.5 rounded-2xl border border-white/10 bg-white/5 px-2 pb-2.5 backdrop-blur-md md:bottom-8 md:h-16 md:gap-4 md:px-4 md:pb-3"
     >
       {DOCK_ITEMS.map((item) => (
-        <DockIcon key={item.id} mouseX={mouseX} item={item} />
+        <DockIcon key={item.id} mouseX={mouseX} item={item} compact={compact} />
       ))}
     </motion.div>
   );
@@ -68,9 +76,11 @@ export default function Dock() {
 function DockIcon({
   mouseX,
   item,
+  compact = false,
 }: {
   mouseX: MotionValue;
   item: (typeof DOCK_ITEMS)[0];
+  compact?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -79,7 +89,11 @@ function DockIcon({
     return val - bounds.x - bounds.width / 2;
   });
 
-  const widthSync = useTransform(distance, [-150, 0, 150], [40, 80, 40]);
+  const widthSync = useTransform(
+    distance,
+    [-150, 0, 150],
+    compact ? [30, 34, 38] : [40, 80, 40]
+  );
   const width = useSpring(widthSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
   return (
@@ -87,7 +101,7 @@ function DockIcon({
       <motion.div
         ref={ref}
         style={{ width }}
-        className="aspect-square w-10 rounded-full bg-gray-700/50 border border-white/10 flex items-center justify-center hover:bg-gray-600/80 transition-colors group relative"
+        className="aspect-square shrink-0 rounded-full bg-gray-700/50 border border-white/10 flex items-center justify-center hover:bg-gray-600/80 transition-colors group relative"
       >
          <item.icon className="w-1/2 h-1/2 text-gray-200 group-hover:text-white" />
          
