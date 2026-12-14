@@ -155,7 +155,7 @@ export default function Hero() {
               </motion.p>
 
               <motion.div
-                className="flex flex-wrap items-center gap-x-6 gap-y-2 max-w-xl mx-auto lg:mx-0 mb-8"
+                className="flex flex-wrap items-center gap-x-5 gap-y-2 max-w-2xl mx-auto lg:mx-0 mb-8"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.65 }}
