@@ -25,9 +25,18 @@ const PARTICLE_POSITIONS = [
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isMounted, setIsMounted] = useState(false);
+  // On phones the photo sits below the fold, so the scroll-linked fade and
+  // parallax would wash it out exactly as it scrolls into view. Keep the photo
+  // static and fully opaque on small screens; desktop keeps its animation.
+  const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
+    const query = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -214,7 +223,11 @@ export default function Hero() {
             {/* Right Side - Profile Image */}
             <motion.div
               className="flex-1 flex justify-center lg:justify-end"
-              style={{ y: imageY, scale: imageScale, opacity: imageOpacity }}
+              style={
+                isDesktop
+                  ? { y: imageY, scale: imageScale, opacity: imageOpacity }
+                  : { opacity: 1 }
+              }
             >
               <motion.div
                 className="relative"
