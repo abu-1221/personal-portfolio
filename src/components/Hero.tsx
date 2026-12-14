@@ -3,20 +3,6 @@
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 
-// Filter-free stand-ins for the blurred glow layers. A CSS blur filter is re-rasterised on
-// every frame while the hero's scroll-linked transforms run, which stutters on mobile;
-// these radial gradients paint the same soft falloff with no filter at all.
-const ORB_PURPLE =
-  "radial-gradient(circle closest-side, rgba(147,51,234,0.16) 0%, rgba(147,51,234,0.15) 42%, rgba(147,51,234,0.07) 72%, rgba(147,51,234,0) 100%)";
-const ORB_BLUE =
-  "radial-gradient(circle closest-side, rgba(37,99,235,0.17) 0%, rgba(37,99,235,0.15) 42%, rgba(37,99,235,0.07) 72%, rgba(37,99,235,0) 100%)";
-// The photo halo used to be a blurred blue -> purple gradient. Blurring a layer inside the
-// scroll-animated wrapper made Chrome re-blur it every frame (that was the mobile stutter),
-// so the halo is painted as two wide, soft radial gradients instead: same blue (left) ->
-// purple (right) falloff, no filter, and it only has to be rasterised as a cheap gradient.
-const PHOTO_GLOW =
-  "radial-gradient(ellipse 51% 50% at 40% 50%, rgba(59,130,246,0.32) 0%, rgba(59,130,246,0.22) 30%, rgba(59,130,246,0.15) 55%, rgba(59,130,246,0.07) 75%, rgba(59,130,246,0.02) 90%, rgba(59,130,246,0) 100%), radial-gradient(ellipse 51% 50% at 60% 50%, rgba(168,85,247,0.30) 0%, rgba(168,85,247,0.20) 30%, rgba(168,85,247,0.14) 55%, rgba(168,85,247,0.07) 75%, rgba(168,85,247,0.02) 90%, rgba(168,85,247,0) 100%)";
-
 // Fixed particle positions to avoid hydration mismatch
 const PARTICLE_POSITIONS = [
   { left: 10, top: 20, delay: 0.2, duration: 4 },
@@ -73,12 +59,10 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-purple-900/20 via-transparent to-[#0a0a0a] z-10 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-r from-blue-900/10 via-transparent to-purple-900/10 z-10 pointer-events-none" />
 
-        {/* Animated Background Orbs - soft radial gradients instead of CSS blur filters:
-            a blurred layer has to be re-rasterised every frame while the hero's scroll-linked
-            transforms move, which is what made this section stutter on phones. */}
+        {/* Animated Background Orbs - Reduced size/blur for performance */}
         <motion.div
-          className="absolute top-[-20%] right-[-10%] w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full"
-          style={{ willChange: "transform", background: ORB_PURPLE }}
+          className="absolute top-[-20%] right-[-10%] w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-purple-600/15 rounded-full blur-[60px] md:blur-[120px]"
+          style={{ willChange: "transform" }}
           animate={{
             scale: [1, 1.1, 1],
             x: [0, 20, 0],
@@ -90,8 +74,8 @@ export default function Hero() {
           }}
         />
         <motion.div
-          className="absolute bottom-[-20%] left-[-10%] w-[250px] md:w-[500px] h-[250px] md:h-[500px] rounded-full"
-          style={{ willChange: "transform", background: ORB_BLUE }}
+          className="absolute bottom-[-20%] left-[-10%] w-[250px] md:w-[500px] h-[250px] md:h-[500px] bg-blue-600/15 rounded-full blur-[50px] md:blur-[100px]"
+          style={{ willChange: "transform" }}
           animate={{
             scale: [1, 1.2, 1],
             y: [0, 30, 0],
@@ -238,11 +222,8 @@ export default function Hero() {
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 transition={{ duration: 1, delay: 0.4, type: "spring" }}
               >
-                {/* Glow Effect Behind Image - wide soft halo, no blur filter (see PHOTO_GLOW) */}
-                <div
-                  className="absolute pointer-events-none"
-                  style={{ inset: "-140px", background: PHOTO_GLOW }}
-                />
+                {/* Glow Effect Behind Image */}
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-3xl blur-3xl opacity-30 scale-110" />
 
                 {/* Rotating Border */}
                 <motion.div
