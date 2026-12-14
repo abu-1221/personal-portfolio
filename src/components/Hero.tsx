@@ -155,7 +155,7 @@ export default function Hero() {
               </motion.p>
 
               <motion.div
-                className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto lg:mx-0 mb-8"
+                className="flex flex-wrap items-center gap-x-6 gap-y-2 max-w-xl mx-auto lg:mx-0 mb-8"
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.65 }}
@@ -166,12 +166,9 @@ export default function Hero() {
                   { value: "6", label: "Apps with Android APK" },
                   { value: "4", label: "Languages typed" },
                 ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-sm"
-                  >
-                    <div className="text-2xl font-bold text-white">{stat.value}</div>
-                    <div className="text-xs text-gray-400 leading-snug">{stat.label}</div>
+                  <div key={stat.label} className="flex items-baseline gap-2">
+                    <span className="text-2xl font-bold text-white">{stat.value}</span>
+                    <span className="text-xs text-gray-400">{stat.label}</span>
                   </div>
                 ))}
               </motion.div>
