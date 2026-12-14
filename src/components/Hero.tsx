@@ -106,7 +106,7 @@ export default function Hero() {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, delay: 0.4 }}
                 >
-                  👋 Welcome to my portfolio
+                  Open to work · Tiruchirappalli, India
                 </motion.span>
               </motion.div>
 
@@ -122,6 +122,15 @@ export default function Hero() {
                   Siddique M
                 </span>
               </motion.h1>
+
+              <motion.p
+                className="text-2xl md:text-3xl font-semibold text-white mb-3 max-w-xl mx-auto lg:mx-0"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.45 }}
+              >
+                I build software that institutes run on.
+              </motion.p>
 
               <motion.p
                 className="text-xl md:text-2xl text-gray-400 mb-4 max-w-lg mx-auto lg:mx-0"
@@ -144,6 +153,28 @@ export default function Hero() {
                 Android apps and 3D experiences, and I run I-TECH, a small software studio for
                 institutes and businesses.
               </motion.p>
+
+              <motion.div
+                className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto lg:mx-0 mb-8"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.65 }}
+              >
+                {[
+                  { value: "24", label: "Projects built" },
+                  { value: "12", label: "Live on the web" },
+                  { value: "6", label: "Apps with Android APK" },
+                  { value: "4", label: "Languages typed" },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur-sm"
+                  >
+                    <div className="text-2xl font-bold text-white">{stat.value}</div>
+                    <div className="text-xs text-gray-400 leading-snug">{stat.label}</div>
+                  </div>
+                ))}
+              </motion.div>
 
               <motion.div
                 className="flex flex-wrap gap-4 justify-center lg:justify-start"
