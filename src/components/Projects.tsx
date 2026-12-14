@@ -38,7 +38,7 @@ const RAW_PROJECTS: Omit<Project, "color" | "hoverColor" | "span">[] = [
     category: "Institute ERP • Live",
     description: "An institute management system in daily production use: admissions, batches, fee slots with due-date countdowns, live attendance, Excel exports, reports and an offline Android app.",
     longDescription: "My biggest build and the one I am proudest of: a full institute management system that runs SACDC Institute every day. Admissions and batches, fee slots with due-date countdowns, live attendance, Excel exports, Power BI-style reports and an Android app that keeps working offline. From this project I started I-TECH, my software studio.",
-    techStack: ["Next.js", "Prisma", "Neon Postgres", "Android APK", "Offline mode"],
+    techStack: ["React + TypeScript", "Node / Express", "Prisma", "Neon Postgres", "Android APK", "Offline mode"],
     status: "Live",
     link: "https://sacdc-academy.vercel.app/",
     mediaUrl: BASE + "sacdc.jpg",
