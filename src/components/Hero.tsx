@@ -10,8 +10,12 @@ const ORB_PURPLE =
   "radial-gradient(circle closest-side, rgba(147,51,234,0.16) 0%, rgba(147,51,234,0.15) 42%, rgba(147,51,234,0.07) 72%, rgba(147,51,234,0) 100%)";
 const ORB_BLUE =
   "radial-gradient(circle closest-side, rgba(37,99,235,0.17) 0%, rgba(37,99,235,0.15) 42%, rgba(37,99,235,0.07) 72%, rgba(37,99,235,0) 100%)";
+// The photo halo used to be a blurred blue -> purple gradient. Blurring a layer inside the
+// scroll-animated wrapper made Chrome re-blur it every frame (that was the mobile stutter),
+// so the halo is painted as two wide, soft radial gradients instead: same blue (left) ->
+// purple (right) falloff, no filter, and it only has to be rasterised as a cheap gradient.
 const PHOTO_GLOW =
-  "radial-gradient(ellipse 58% 62% at 16% 42%, rgba(59,130,246,0.58), rgba(59,130,246,0) 70%), radial-gradient(ellipse 58% 62% at 84% 58%, rgba(168,85,247,0.52), rgba(168,85,247,0) 70%), radial-gradient(ellipse 42% 42% at 74% 88%, rgba(236,72,153,0.26), rgba(236,72,153,0) 70%)";
+  "radial-gradient(ellipse 51% 50% at 40% 50%, rgba(59,130,246,0.32) 0%, rgba(59,130,246,0.22) 30%, rgba(59,130,246,0.15) 55%, rgba(59,130,246,0.07) 75%, rgba(59,130,246,0.02) 90%, rgba(59,130,246,0) 100%), radial-gradient(ellipse 51% 50% at 60% 50%, rgba(168,85,247,0.30) 0%, rgba(168,85,247,0.20) 30%, rgba(168,85,247,0.14) 55%, rgba(168,85,247,0.07) 75%, rgba(168,85,247,0.02) 90%, rgba(168,85,247,0) 100%)";
 
 // Fixed particle positions to avoid hydration mismatch
 const PARTICLE_POSITIONS = [
@@ -234,10 +238,10 @@ export default function Hero() {
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 transition={{ duration: 1, delay: 0.4, type: "spring" }}
               >
-                {/* Glow Effect Behind Image */}
+                {/* Glow Effect Behind Image - wide soft halo, no blur filter (see PHOTO_GLOW) */}
                 <div
-                  className="absolute -inset-6 rounded-[2.5rem]"
-                  style={{ background: PHOTO_GLOW }}
+                  className="absolute pointer-events-none"
+                  style={{ inset: "-140px", background: PHOTO_GLOW }}
                 />
 
                 {/* Rotating Border */}
