@@ -56,6 +56,10 @@ jobs:
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Rebuild resume PDF from resume.html
+        run: |
+          google-chrome --headless=new --disable-gpu --no-sandbox --no-pdf-header-footer \
+            --print-to-pdf="$PWD/public/resume.pdf" "file://$PWD/public/resume.html"
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
 
