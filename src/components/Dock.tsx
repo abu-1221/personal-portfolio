@@ -98,7 +98,7 @@ function DockIcon({
 
   return (
     item.external ? (
-    <a href={item.href} target="_blank" rel="noreferrer">
+    <a href={item.href} target="_blank" rel="noreferrer" aria-label={`${item.label} (PDF, opens in a new tab)`}>
       <motion.div
         ref={ref}
         style={{ width }}

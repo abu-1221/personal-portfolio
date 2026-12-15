@@ -119,9 +119,9 @@ export default function About() {
                   className="group p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm hover:bg-white/10 transition-all cursor-default"
                 >
                   <div className="text-4xl mb-3">{interest.icon}</div>
-                  <h4 className="text-white font-bold text-lg mb-1 group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-white font-bold text-lg mb-1 group-hover:text-blue-400 transition-colors">
                     {interest.name}
-                  </h4>
+                  </h3>
                   <p className="text-gray-500 text-sm">{interest.description}</p>
                 </motion.div>
               ))}
