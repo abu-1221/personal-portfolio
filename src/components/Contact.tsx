@@ -161,7 +161,7 @@ export default function Contact() {
           className="mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           <div className="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
-            <h4 className="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Personal Details</h4>
+            <h3 className="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Personal Details</h3>
             <div className="space-y-2 text-gray-300 text-sm">
               <p><span className="text-gray-500">Father's Name:</span> Mohamed Faize Basha. B</p>
               <p><span className="text-gray-500">Date of Birth:</span> April 16, 2006</p>
@@ -173,7 +173,7 @@ export default function Contact() {
           </div>
           
           <div className="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
-            <h4 className="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Languages Known</h4>
+            <h3 className="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Languages Known</h3>
             <div className="flex flex-wrap gap-2">
               {["Tamil", "English", "Hindi", "Arabic", "Urdu"].map((lang) => (
                 <span key={lang} className="px-3 py-1 bg-black/40 rounded-full text-sm text-gray-300 border border-white/10">
@@ -184,7 +184,7 @@ export default function Contact() {
           </div>
           
           <div className="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
-            <h4 className="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Permanent Address</h4>
+            <h3 className="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Permanent Address</h3>
             <p className="text-gray-300 text-sm leading-relaxed">
               26, Indhira Gandhi Street,<br />
               Subramaniapuram,<br />
