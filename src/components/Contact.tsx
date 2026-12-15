@@ -194,7 +194,7 @@ export default function Contact() {
           </div>
         </motion.div>
 
-        <footer className="mt-24 pt-8 border-t border-white/5 text-center text-gray-500 font-mono text-sm">
+        <footer className="mt-24 pt-8 border-t border-white/5 text-center text-gray-400 font-mono text-sm">
            <p>&copy; {new Date().getFullYear()} Abu Backer Siddique M. All rights reserved.</p>
         </footer>
       </div>

@@ -503,13 +503,13 @@ export default function Projects() {
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: 0.4 }}
                                     >
-                                        <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">About the project</h4>
+                                        <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">About the project</h3>
                                         <p className="text-gray-300 leading-relaxed mb-8 text-lg">
                                             {selectedProject.longDescription}
                                         </p>
 
                                         <div className="mb-10">
-                                            <h4 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">Technologies & Tools</h4>
+                                            <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">Technologies & Tools</h3>
                                             <div className="flex flex-wrap gap-2">
                                                 {selectedProject.techStack.map((tech, i) => (
                                                     <motion.span
