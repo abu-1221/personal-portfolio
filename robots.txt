@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abu-1221.github.io/personal-portfolio/sitemap.xml
