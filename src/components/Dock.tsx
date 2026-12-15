@@ -97,7 +97,18 @@ function DockIcon({
   const width = useSpring(widthSync, { mass: 0.1, stiffness: 150, damping: 12 });
 
   return (
-    <Link href={item.href} target={item.external ? "_blank" : undefined}>
+    item.external ? (
+    <a href={item.href} target="_blank" rel="noreferrer">
+      <motion.div
+        ref={ref}
+        style={{ width }}
+        className="aspect-square shrink-0 rounded-full bg-gray-700/50 border border-white/10 flex items-center justify-center hover:bg-gray-600/80 transition-colors cursor-pointer"
+      >
+        <item.icon className="w-1/2 h-1/2 text-gray-200" />
+      </motion.div>
+    </a>
+    ) : (
+    <Link href={item.href}>
       <motion.div
         ref={ref}
         style={{ width }}
@@ -111,5 +122,6 @@ function DockIcon({
          </span>
       </motion.div>
     </Link>
+    )
   );
 }

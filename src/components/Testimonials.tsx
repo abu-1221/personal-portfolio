@@ -137,7 +137,7 @@ export default function Testimonials() {
                         {item.initials}
                     </div>
                     <div className="flex-1">
-                        <h4 className="text-white font-bold text-lg leading-tight">{item.name}</h4>
+                        <h3 className="text-white font-bold text-lg leading-tight">{item.name}</h3>
                         <p className="text-xs text-gray-400 mt-1 leading-relaxed">{item.role}</p>
                     </div>
                  </div>

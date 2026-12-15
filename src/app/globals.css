@@ -3,6 +3,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  padding-bottom: 96px;
 }
 
 /* Optimization for mobile scroll performance */
