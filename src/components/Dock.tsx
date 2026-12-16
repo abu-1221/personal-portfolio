@@ -98,7 +98,7 @@ function DockIcon({
 
   return (
     item.external ? (
-    <a href={item.href} target="_blank" rel="noreferrer" aria-label={`${item.label} (PDF, opens in a new tab)`}>
+    <Link href={item.href} prefetch={false} target="_blank" rel="noreferrer" aria-label={`${item.label} (PDF, opens in a new tab)`}>
       <motion.div
         ref={ref}
         style={{ width }}
@@ -106,7 +106,7 @@ function DockIcon({
       >
         <item.icon className="w-1/2 h-1/2 text-gray-200" />
       </motion.div>
-    </a>
+    </Link>
     ) : (
     <Link href={item.href}>
       <motion.div
