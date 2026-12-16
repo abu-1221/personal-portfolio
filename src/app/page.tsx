@@ -1,14 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
-import Skills from "@/components/Skills";
-import Timeline from "@/components/Timeline";
-import Dock from "@/components/Dock";
-import Contact from "@/components/Contact";
-import Testimonials from "@/components/Testimonials";
-import Blog from "@/components/Blog";
-import About from "@/components/About";
+
+// Below-the-fold sections are split into their own chunks so the first load
+// does not evaluate every animation and section up front. They are still
+// server-rendered, so the exported HTML keeps its content.
+const About = dynamic(() => import("@/components/About"));
+const Projects = dynamic(() => import("@/components/Projects"));
+const Skills = dynamic(() => import("@/components/Skills"));
+const Timeline = dynamic(() => import("@/components/Timeline"));
+const Testimonials = dynamic(() => import("@/components/Testimonials"));
+const Blog = dynamic(() => import("@/components/Blog"));
+const Dock = dynamic(() => import("@/components/Dock"));
+const Contact = dynamic(() => import("@/components/Contact"));
 
 export default function Home() {
   return (
