@@ -42,3 +42,11 @@ body {
     );
   }
 }
+
+/* Skip style, layout and paint work for sections that are off screen. */
+@supports (content-visibility: auto) {
+  main > *:not(:first-child) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 700px;
+  }
+}
