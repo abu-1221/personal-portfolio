@@ -18,6 +18,7 @@ type Project = {
   span: string;
   mediaUrl?: string;
   demoUrl?: string;
+  caseStudy?: string;
 };
 
 const GRADIENTS = [
@@ -43,6 +44,7 @@ const RAW_PROJECTS: Omit<Project, "color" | "hoverColor" | "span">[] = [
     link: "https://sacdc-academy.vercel.app/",
     mediaUrl: BASE + "sacdc.jpg",
     demoUrl: BASE + "sacdc.jpg",
+    caseStudy: "https://github.com/abu-1221/sacdc-institute-system",
   },
   {
     id: "jmc-edu",
@@ -55,6 +57,7 @@ const RAW_PROJECTS: Omit<Project, "color" | "hoverColor" | "span">[] = [
     link: "https://edutrack-two-mauve.vercel.app",
     mediaUrl: BASE + "jmcedu.jpg",
     demoUrl: BASE + "jmcedu.jpg",
+    caseStudy: "https://github.com/abu-1221/jmc-edu-erp",
   },
   {
     id: "jmc-test",
@@ -543,6 +546,19 @@ export default function Projects() {
                                               ? "Private build. Ask me for a demo."
                                               : "Academic and design work, shown on request."}
                                           </p>
+                                        )}
+                                        {selectedProject.caseStudy && (
+                                          <a
+                                            href={selectedProject.caseStudy}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 px-6 py-3 mt-3 bg-white/5 border border-white/10 text-white rounded-full font-bold hover:bg-white/10 transition-colors"
+                                          >
+                                            Read the case study
+                                            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                                              <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
+                                          </a>
                                         )}
                                     </motion.div>
                                 </div>
