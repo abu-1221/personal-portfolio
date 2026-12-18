@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description: "Portfolio of M. Abu Backer Siddique: full-stack web and Android developer, founder of I-TECH. 24 projects, from institute ERPs to 3D campus maps.",
   keywords: ["Abu Backer Siddique", "Portfolio", "Full-Stack Developer", "Android Developer", "I-TECH", "Next.js", "React", "Trichy", "Tamil Nadu", "UI/UX", "CorelDraw", "Tally Prime", "Web Development"],
   authors: [{ name: "Abu Backer Siddique M" }],
+  alternates: { canonical: "https://abu-1221.github.io/personal-portfolio/" },
   openGraph: {
     title: "Abu Backer Siddique M | Full-Stack Developer, I-TECH",
     description: "Full-stack developer and founder of I-TECH, Trichy, Tamil Nadu. Web, Android and 3D builds for institutes and businesses.",
@@ -36,6 +37,31 @@ export const metadata: Metadata = {
   },
 };
 
+const PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "M. Abu Backer Siddique",
+  alternateName: "Abu Backer Siddique",
+  url: "https://abu-1221.github.io/personal-portfolio/",
+  image: "https://abu-1221.github.io/personal-portfolio/profile.jpg",
+  jobTitle: "Full-Stack Developer",
+  description:
+    "Full-stack web and Android developer in Tiruchirappalli, India. Founder of I-TECH.",
+  worksFor: { "@type": "Organization", name: "I-TECH", url: "https://auvori-studio.pages.dev/" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Jamal Mohamed College, Tiruchirappalli" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Tiruchirappalli",
+    addressRegion: "Tamil Nadu",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    "https://github.com/abu-1221",
+    "https://www.linkedin.com/in/m-abu-backer-siddique-1221-/",
+    "https://www.freelancer.com/u/mabubackers",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -43,7 +69,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} antialiased`}>{children}</body>
+      <body className={`${inter.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
