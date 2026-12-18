@@ -36,7 +36,7 @@ const TIMELINE_DATA = [
     year: "June 2023 - April 2026",
     title: "B.Sc. Computer Science (Completed)",
     org: "Jamal Mohamed College, Tiruchirappalli",
-    description: "Completed Bachelor of Science in Computer Science with 75.56% secured up to IV Semester. Focus on programming, web technologies, image processing and data mining.",
+    description: "Completed Bachelor of Science in Computer Science. Focus on programming, web technologies, image processing and data mining.",
     type: "education",
   },
   {
