@@ -143,11 +143,10 @@ export default function About() {
             <StatCard number="6" label="Apps with Android APK" color="cyan" />
             <StatCard number="4" label="Languages I can type" color="pink" />
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-6">
-            <StatCard number="75.56%" label="B.Sc. CS (up to IV Sem)" color="blue" />
-            <StatCard number="85%" label="HSC Score" color="purple" />
-            <StatCard number="89.8%" label="SSLC Score" color="cyan" />
-            <StatCard number="5+" label="Languages Known" color="pink" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            <StatCard number="2026" label="B.Sc. CS completed" color="blue" />
+            <StatCard number="2026-28" label="M.Sc. CS at JMC" color="purple" />
+            <StatCard number="5" label="Languages spoken" color="pink" />
           </div>
         </motion.div>
       </div>
