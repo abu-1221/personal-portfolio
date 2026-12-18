@@ -127,7 +127,7 @@ export default function Testimonials() {
               repeat: Infinity,
             }}
           >
-            {[...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS].map((item, index) => (
+            {[...TESTIMONIALS, ...TESTIMONIALS].map((item, index) => (
               <div
                 key={index}
                 className="w-[350px] md:w-[450px] p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm shrink-0 flex flex-col"

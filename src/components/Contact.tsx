@@ -78,10 +78,12 @@ export default function Contact() {
                  <SocialLink href="https://github.com/abu-1221" icon={<GithubIcon />} label="GitHub" />
                  <SocialLink href="https://www.linkedin.com/in/m-abu-backer-siddique-1221-/" icon={<LinkedinIcon />} label="LinkedIn" />
                  <SocialLink href="https://auvori-studio.pages.dev/" icon={<GlobeIcon />} label="I-TECH" />
+                 <SocialLink href="https://www.freelancer.com/u/mabubackers" icon={<GlobeIcon />} label="Freelancer" />
               </div>
               <div className="flex flex-wrap gap-3 mt-6 text-sm font-mono">
                 <a href="https://github.com/abu-1221" target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors">github.com/abu-1221</a>
                 <a href="https://www.linkedin.com/in/m-abu-backer-siddique-1221-/" target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors">LinkedIn profile</a>
+                <a href="https://www.freelancer.com/u/mabubackers" target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-white/10 transition-colors">Freelancer profile</a>
               </div>
             </div>
 
@@ -153,25 +155,13 @@ export default function Contact() {
           </motion.div>
         </div>
 
-        {/* Personal Details Section */}
+        {/* Languages */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="mt-24 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="mt-24 max-w-md"
         >
-          <div className="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
-            <h3 className="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Personal Details</h3>
-            <div className="space-y-2 text-gray-300 text-sm">
-              <p><span className="text-gray-500">Father's Name:</span> Mohamed Faize Basha. B</p>
-              <p><span className="text-gray-500">Date of Birth:</span> April 16, 2006</p>
-              <p><span className="text-gray-500">Gender:</span> Male</p>
-              <p><span className="text-gray-500">Marital Status:</span> Single</p>
-              <p><span className="text-gray-500">Nationality:</span> Indian</p>
-              <p><span className="text-gray-500">Religion:</span> Muslim</p>
-            </div>
-          </div>
-          
           <div className="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
             <h3 className="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Languages Known</h3>
             <div className="flex flex-wrap gap-2">
@@ -181,16 +171,6 @@ export default function Contact() {
                 </span>
               ))}
             </div>
-          </div>
-          
-          <div className="p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
-            <h3 className="text-blue-400 font-bold mb-4 uppercase tracking-wider text-sm">Permanent Address</h3>
-            <p className="text-gray-300 text-sm leading-relaxed">
-              26, Indhira Gandhi Street,<br />
-              Subramaniapuram,<br />
-              Trichy – 620020,<br />
-              Tamil Nadu, India
-            </p>
           </div>
         </motion.div>
 
