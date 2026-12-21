@@ -19,7 +19,7 @@ jobs:
 
       - name: Decode search terms
         run: |
-          echo "RGF0ZSBvZiBCaXJ0aApJbmRoaXJhClJlbGlnaW9uClBlcm1hbmVudCBBZGRyZXNzCjYyMDAyMApBcHJpbCAxNgpNb2hhbWVkIEZhaXplIEJhc2hhLiBCClBlcnNvbmFsIERldGFpbHMK" | base64 -d > /tmp/terms.txt
+          echo "RGF0ZSBvZiBCaXJ0aApJbmRoaXJhClJlbGlnaW9uClBlcm1hbmVudCBBZGRyZXNzCjYyMDAyMApBcHJpbCAxNgpNb2hhbWVkIEZhaXplIEJhc2hhLiBCCg==" | base64 -d > /tmp/terms.txt
           cat /tmp/terms.txt
 
       - name: Local branches for every remote branch
