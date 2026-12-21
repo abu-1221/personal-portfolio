@@ -1,0 +1,65 @@
+name: purge rewrite tooling from history
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install git-filter-repo
+        run: pip install git-filter-repo
+
+      - name: Decode search terms
+        run: |
+          echo "RGF0ZSBvZiBCaXJ0aApJbmRoaXJhClJlbGlnaW9uClBlcm1hbmVudCBBZGRyZXNzCjYyMDAyMApBcHJpbCAxNgpNb2hhbWVkIEZhaXplIEJhc2hhLiBCClBlcnNvbmFsIERldGFpbHMK" | base64 -d > /tmp/terms.txt
+          cat /tmp/terms.txt
+
+      - name: Local branches for every remote branch
+        run: |
+          set -e
+          for b in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin | grep -v '^origin/HEAD$'); do
+            name="${b#origin/}"
+            git show-ref --verify --quiet "refs/heads/$name" || git branch "$name" "$b"
+          done
+          echo "commits: $(git rev-list --all --count)"
+
+      - name: Remove the rewrite workflow from history
+        run: |
+          set -e
+          FR=$(command -v git-filter-repo || echo "$HOME/.local/bin/git-filter-repo")
+          "$FR" --force --invert-paths --path .github/workflows/strip-personal-data.yml --path .github/workflows/.github/workflows
+          git for-each-ref --format='%(refname)' refs/remotes | while read r; do git update-ref -d "$r" || true; done
+          git for-each-ref --format='%(refname)'
+          echo "commits after: $(git rev-list --all --count)"
+
+      - name: Verify zero hits in every ref
+        run: |
+          set -e
+          fail=0
+          while IFS= read -r s; do
+            [ -z "$s" ] && continue
+            n=$(git grep -I -l "$s" $(git rev-list --all) 2>/dev/null | wc -l)
+            echo "term $n"
+            if [ "$n" != "0" ]; then fail=1; fi
+          done < /tmp/terms.txt
+          if [ "$fail" != "0" ]; then
+            echo "STOP: hits remain, not pushing"
+            exit 1
+          fi
+          echo "clean: zero hits across every ref"
+
+      - name: Force push
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/abu-1221/personal-portfolio.git" || git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/abu-1221/personal-portfolio.git"
+          git push --force --all origin
