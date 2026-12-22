@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
@@ -35,6 +35,14 @@ export const metadata: Metadata = {
     description: "Full-stack developer and founder of I-TECH, Trichy, Tamil Nadu. Web, Android and 3D builds for institutes and businesses.",
     images: ["https://abu-1221.github.io/personal-portfolio/og.jpg"],
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  themeColor: "#0a0a0a",
 };
 
 const PERSON_SCHEMA = {

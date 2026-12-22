@@ -196,3 +196,15 @@ img, svg, video { max-width: 100%; }
   color: #ffffff;
 }
 .social-chip:focus-visible { outline: 2px solid #3f7ae0; outline-offset: 2px; }
+
+/* ---------- Mobile: locked at scale 1, no zoom, readable at 1x ---------- */
+a, button, input, textarea, select, [role="button"], .social-chip { touch-action: manipulation; }
+
+@media (max-width: 639px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { overscroll-behavior: none; }
+  /* zoom is off, so the smallest type has to carry itself */
+  [class~="text-[10px]"] { font-size: 12px !important; line-height: 1.35 !important; }
+  [class~="text-xs"] { font-size: 13px !important; line-height: 1.45 !important; }
+  [class~="text-sm"] { font-size: 14px !important; }
+}
