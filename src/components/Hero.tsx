@@ -260,6 +260,10 @@ export default function Hero() {
                   <motion.img
                     src="/personal-portfolio/profile.jpg"
                     alt="Abu Backer Siddique M"
+                    width={800}
+                    height={1063}
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-full object-cover object-[center_20%]"
                     initial={{ scale: 1.2 }}
                     animate={{ scale: 1 }}

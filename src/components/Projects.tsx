@@ -473,6 +473,8 @@ export default function Projects() {
                                         <img
                                             src={selectedProject.demoUrl || selectedProject.mediaUrl}
                                             alt={selectedProject.title}
+                                            loading="lazy"
+                                            decoding="async"
                                             className="absolute inset-0 w-full h-full object-cover opacity-80"
                                         />
                                     ) : (
