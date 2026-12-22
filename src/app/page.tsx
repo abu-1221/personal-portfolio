@@ -11,7 +11,6 @@ const Projects = dynamic(() => import("@/components/Projects"));
 const Skills = dynamic(() => import("@/components/Skills"));
 const Timeline = dynamic(() => import("@/components/Timeline"));
 const Testimonials = dynamic(() => import("@/components/Testimonials"));
-const Blog = dynamic(() => import("@/components/Blog"));
 const Dock = dynamic(() => import("@/components/Dock"));
 const Contact = dynamic(() => import("@/components/Contact"));
 
@@ -24,7 +23,6 @@ export default function Home() {
       <Skills />
       <Timeline />
       <Testimonials />
-      <Blog />
       <Dock />
       <Contact />
     </main>
