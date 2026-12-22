@@ -148,7 +148,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
               >
-                Full-Stack Developer • Founder, I-TECH
+                Full-Stack Developer • Founder, <span className="whitespace-nowrap">I-TECH</span>
               </motion.p>
 
               <motion.p
@@ -293,7 +293,7 @@ export default function Hero() {
                   transition={{ duration: 0.5, delay: 1.2 }}
                   whileHover={{ scale: 1.1 }}
                 >
-                  Founder, I-TECH
+                  Founder, <span className="whitespace-nowrap">I-TECH</span>
                 </motion.div>
 
                 <motion.div

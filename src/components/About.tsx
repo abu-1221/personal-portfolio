@@ -42,7 +42,7 @@ export default function About() {
             <div className="p-8 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-sm space-y-5">
               <p className="text-gray-300 text-lg leading-relaxed">
                 I am a self-taught full-stack developer from Tiruchirappalli, Tamil Nadu. I build web apps,
-                Android apps and 3D experiences, and I run <span className="text-blue-400 font-semibold">I-TECH</span>,
+                Android apps and 3D experiences, and I run <span className="text-blue-400 font-semibold whitespace-nowrap">I-TECH</span>,
                 a small software studio for institutes and businesses.
               </p>
               <p className="text-gray-300 text-lg leading-relaxed">
